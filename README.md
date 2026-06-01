@@ -23,7 +23,7 @@ Beat-Reactive VJ System の **持込動画メイン版**。
 ## 公開先
 
 - 公式サイト：[hittyaka-maker.com/atelier.html](https://hittyaka-maker.com/atelier.html)
-- Vercel：（デプロイ後に追記）
+- Vercel：[https://vj-system-katsudon.vercel.app/](https://vj-system-katsudon.vercel.app/)
 
 ## 弁当3部作
 
