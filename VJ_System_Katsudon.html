@@ -1302,7 +1302,13 @@ beatDivEl.addEventListener('input', () => {
   bdVal.textContent = v === 1 ? '1x' : v + 'x';
   beatCount = 0;
 });
-filterTypeEl.addEventListener('change', applyFilter);
+filterTypeEl.addEventListener('change', () => {
+  applyFilter();
+  // Release focus so subsequent global shortcuts (H/F/V/Space) don't get
+  // captured by the select's native "quick search by letter" behaviour
+  // (e.g. pressing H would otherwise jump to Hue Shift / Hue Cycle).
+  filterTypeEl.blur();
+});
 filterIntenEl.addEventListener('input', () => {
   fiVal.textContent = filterIntenEl.value;
   applyFilter();
@@ -1310,6 +1316,20 @@ filterIntenEl.addEventListener('input', () => {
 
 // Keyboard shortcuts
 document.addEventListener('keydown', (e) => {
+  // If a <select> has focus (e.g. user just opened the Filter dropdown),
+  // its native "quick search by letter" would intercept H/F/V/Space and
+  // jump to matching options (H -> Hue Shift / Hue Cycle, S -> Sepia, etc).
+  // Defocus it and block the default so our global shortcut wins.
+  const ae = document.activeElement;
+  const isGlobalKey = (e.key === 'h' || e.key === 'H' ||
+                       e.key === 'f' || e.key === 'F' ||
+                       e.key === 'v' || e.key === 'V' ||
+                       e.key === ' ');
+  if (isGlobalKey && ae && ae.tagName === 'SELECT') {
+    ae.blur();
+    e.preventDefault();
+  }
+
   if (e.key === 'h' || e.key === 'H') {
     uiHidden = !uiHidden;
     controls.classList.toggle('hidden', uiHidden);
